@@ -2,146 +2,133 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>sevenzs.life — กำลังปรับปรุงระบบ</title>
-<meta name="claude:search" content="หน้า Landing Page แจ้งปิดปรับปรุงเว็บไซต์ sevenzs.life สไตล์ Liquid Glass แบบ iOS มินิมอล มีการ์ดกระจกใสกลางหน้าจอ และแถบความคืบหน้า คล้ายหน้า Under Maintenance แบบ Apple.">
+<title>sevenzs.life</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#dfe7fb;
-  --orb1:#7aa7ff; --orb2:#c9a4ff; --orb3:#ffc4a8;
-  --text:#14182b; --muted:rgba(20,24,43,.62);
-  --glass:rgba(255,255,255,.34);
-  --glass-strong:rgba(255,255,255,.52);
-  --edge:rgba(255,255,255,.75);
-  --edge-dim:rgba(255,255,255,.18);
-  --shadow:0 30px 80px -20px rgba(60,70,140,.35), 0 8px 24px -8px rgba(60,70,140,.18);
-  --accent:#2f6bff;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b0d1a;
-    --orb1:#3a5bff; --orb2:#8a3dff; --orb3:#ff6f91;
-    --text:#f4f6ff; --muted:rgba(244,246,255,.62);
-    --glass:rgba(255,255,255,.08);
-    --glass-strong:rgba(255,255,255,.16);
-    --edge:rgba(255,255,255,.38);
-    --edge-dim:rgba(255,255,255,.07);
-    --shadow:0 30px 90px -20px rgba(0,0,0,.7), 0 8px 24px -8px rgba(0,0,0,.5);
-    --accent:#7aa2ff;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b0d1a;
-  --orb1:#3a5bff; --orb2:#8a3dff; --orb3:#ff6f91;
-  --text:#f4f6ff; --muted:rgba(244,246,255,.62);
-  --glass:rgba(255,255,255,.08);
-  --glass-strong:rgba(255,255,255,.16);
-  --edge:rgba(255,255,255,.38);
-  --edge-dim:rgba(255,255,255,.07);
-  --shadow:0 30px 90px -20px rgba(0,0,0,.7), 0 8px 24px -8px rgba(0,0,0,.5);
-  --accent:#7aa2ff;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-  margin:0;height:100%;min-height:100%;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans Thai","Sarabun",system-ui,sans-serif;
-  display:grid;place-items:center;overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-/* background light */
-.orbs{position:fixed;inset:0;overflow:hidden;z-index:0}
-.orb{position:absolute;border-radius:50%;opacity:.8;will-change:transform;transform:translate3d(0,0,0)}
-.o1{width:60vmax;height:60vmax;background:radial-gradient(circle,var(--orb1) 0%,transparent 68%);left:-18vmax;top:-22vmax;animation:d1 60s ease-in-out infinite alternate}
-.o2{width:52vmax;height:52vmax;background:radial-gradient(circle,var(--orb2) 0%,transparent 68%);right:-18vmax;top:14vh;animation:d2 70s ease-in-out infinite alternate}
-.o3{width:46vmax;height:46vmax;background:radial-gradient(circle,var(--orb3) 0%,transparent 68%);left:16vw;bottom:-26vmax;animation:d3 65s ease-in-out infinite alternate}
-@keyframes d1{to{transform:translate3d(8vmax,6vmax,0)}}
-@keyframes d2{to{transform:translate3d(-8vmax,-6vmax,0)}}
-@keyframes d3{to{transform:translate3d(6vmax,-8vmax,0)}}
-
-/* glass primitive */
-.glass{
-  position:relative;
-  background:linear-gradient(135deg,var(--glass-strong),var(--glass) 45%,var(--glass));
-  border:1px solid var(--edge-dim);
-  box-shadow:
-    var(--shadow),
-    inset 0 1.5px 0 var(--edge),
-    inset 0 -1px 0 var(--edge-dim),
-    inset 1.5px 0 0 var(--edge-dim),
-    inset -1.5px 0 0 var(--edge-dim);
-}
-.glass::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(420px circle at 25% 0%,rgba(255,255,255,.26),transparent 60%);
-}
-main.glass{-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
-.status.glass,.mark.glass,.track.glass{box-shadow:inset 0 1.5px 0 var(--edge),inset 0 -1px 0 var(--edge-dim)}
-
-main{
-  position:relative;z-index:1;width:min(92vw,520px);
-  padding:clamp(28px,6vw,48px);border-radius:44px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;
-}
-.status{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:8px 16px 8px 14px;border-radius:999px;font-size:13px;font-weight:400;color:var(--muted);
-}
-.dot{position:relative;width:8px;height:8px;border-radius:50%;background:#ffb02e}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ffb02e;animation:pulse 2.8s ease-out infinite}
-@keyframes pulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(2.6);opacity:0}}
-
-.mark{
-  width:92px;height:92px;border-radius:30px;display:grid;place-items:center;
-  font-size:50px;font-weight:200;letter-spacing:-.04em;color:var(--text);
-  font-family:-apple-system,"SF Pro Display","Noto Sans Thai",sans-serif;
-}
-h1{margin:0;font-size:clamp(30px,7vw,40px);font-weight:300;letter-spacing:-.025em;line-height:1.2}
-h1 b{font-weight:600}
-p{margin:0;font-size:16px;line-height:1.75;color:var(--muted);max-width:34ch;font-weight:300}
-
-.progress{width:100%;display:flex;flex-direction:column;gap:10px}
-.track{height:12px;border-radius:999px;padding:2px;overflow:hidden}
-.fill{
-  height:100%;width:72%;transform:scaleX(0);transform-origin:left;border-radius:999px;
-  background:linear-gradient(90deg,var(--accent),#9ab8ff);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 14px color-mix(in srgb,var(--accent) 55%,transparent);
-  animation:grow 1.8s cubic-bezier(.2,.8,.2,1) .3s forwards;
-}
-@keyframes grow{to{transform:scaleX(1)}}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:300}
-
-.foot{font-size:12.5px;color:var(--muted);font-weight:300;letter-spacing:.01em}
-
-@media (prefers-reduced-motion:reduce){
-  .orb,.dot::after{animation:none}
-  .fill{animation-duration:.01s;animation-delay:0s}
-}
+:root{--bg:#f2f5fa;--panel:#fff;--bar:#e6ebf4;--line:#d3dae8;--text:#1c2640;--dim:#596783;--amber:#a85f00;--cyan:#07758d;--red:#c0353f;--green:#3b7a14;--sel:#cfe4ff;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--th:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1320;--panel:#131b2c;--bar:#19233a;--line:#26324c;--text:#cdd7ee;--dim:#6f7f9f;--amber:#ffb454;--cyan:#5ccfe6;--red:#f07178;--green:#a6d85a;--sel:#2a3d66}}
+:root[data-theme="dark"]{--bg:#0d1320;--panel:#131b2c;--bar:#19233a;--line:#26324c;--text:#cdd7ee;--dim:#6f7f9f;--amber:#ffb454;--cyan:#5ccfe6;--red:#f07178;--green:#a6d85a;--sel:#2a3d66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.75 var(--th);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel)}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 56px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:28px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bar);border-bottom:1px solid var(--line);padding:8px 14px;font:400 13px var(--mono);color:var(--dim)}
+.pill{color:var(--red);border:1px solid currentColor;border-radius:3px;padding:0 8px;font-weight:600}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;animation:pulse 2s steps(2,start) infinite}
+@keyframes pulse{50%{opacity:.25}}
+.body{padding:22px 20px;font:400 14px/1.8 var(--mono);overflow-x:auto}
+.body p{margin:0;white-space:pre-wrap}
+.p{color:var(--green)}.c{color:var(--cyan)}.a{color:var(--amber)}.r{color:var(--red)}.d{color:var(--dim)}
+h1{font:800 clamp(34px,8vw,68px)/1.05 var(--mono);letter-spacing:-.04em;margin:34px 0 10px}
+h1 span{color:var(--dim);font-weight:400}
+.lead{font-size:18px;max-width:34em;margin:0 0 6px}
+.note{color:var(--dim);max-width:38em;margin:0 0 34px}
+h2{font:600 15px var(--mono);color:var(--cyan);margin:0}
+h2::before{content:"# ";color:var(--dim)}
+table{width:100%;border-collapse:collapse;font:400 14px var(--mono);min-width:560px}
+th{color:var(--dim);font-weight:400;text-align:left;border-bottom:1px solid var(--line);padding:6px 12px 6px 0}
+td{padding:8px 12px 8px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.redact{background:var(--text);color:transparent;border-radius:2px;user-select:none}
+.log{font:400 14px/1.7 var(--mono)}
+.log div{display:grid;grid-template-columns:84px 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.log div:last-child{border:0}
+.log b{color:var(--amber);font-weight:600}
+.log span{font-family:var(--th)}
+#out p{min-height:1.8em}
+.in{display:flex;gap:8px;margin-top:6px}
+.in label{color:var(--green);white-space:nowrap}
+#cmd{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--amber)}
+.in:focus-within{outline:1px solid var(--cyan);outline-offset:4px;border-radius:2px}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--amber);vertical-align:-3px;animation:pulse 1.1s steps(2,start) infinite}
+footer{font:400 12px var(--mono);color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){.pill i,.cur{animation:none}}
 </style>
 </head>
 <body>
-<div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<main class="wrap">
 
-<main class="glass" id="card">
-  <div class="status glass"><span class="dot"></span>กำลังปรับปรุงระบบ</div>
-  <div class="mark glass" aria-hidden="true">7</div>
-  <h1><b>sevenzs</b>.life</h1>
-  <p>เรากำลังปรับปรุงเว็บไซต์ให้ลื่นไหลและสวยงามขึ้น แล้วจะกลับมาในเร็ว ๆ นี้</p>
-  <div class="progress">
-    <div class="track glass" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าการปรับปรุง"><div class="fill"></div></div>
-    <div class="meta"><span>ความคืบหน้า</span><span>72%</span></div>
+<div class="win">
+  <div class="bar"><span>seven@sevenzs.life: ~</span><span class="pill"><i></i>private</span></div>
+  <div class="body" id="boot">
+    <p><span class="p">$</span> whoami</p>
+    <p class="c">seven panarate</p>
+    <p><span class="p">$</span> curl -I https://sevenzs.life</p>
+    <p><span class="a">HTTP/2 403</span> <span class="d">forbidden</span></p>
+    <p><span class="d">x-access:</span> <span class="r">private</span></p>
+    <p><span class="d">x-public:</span> <span class="a">planned</span></p>
+    <p><span class="p">$</span> <span class="cur"></span></p>
   </div>
-  <div class="foot">ขออภัยในความไม่สะดวก</div>
+</div>
+
+<h1>sevenzs<span>.life</span></h1>
+<p class="lead">ศูนย์รวมระบบของ Seven Panarate ไว้ในเว็บแอปเดียว</p>
+<p class="note">ตอนนี้ทุกระบบเปิดใช้งานเฉพาะเจ้าของ (private) ในอนาคตบางระบบอาจเปิดให้ทุกคนใช้งานได้ ลองพิมพ์ <span class="a">help</span> ในเทอร์มินัลด้านล่างได้เลย</p>
+
+<div class="win">
+  <div class="bar"><span>systems/</span><span>ls -l</span></div>
+  <div class="body">
+    <table>
+      <thead><tr><th>mode</th><th>name</th><th>visibility</th><th>access</th></tr></thead>
+      <tbody>
+        <tr><td class="d">drwx------</td><td><span class="redact">██████████</span></td><td class="r">private</td><td class="d">owner only</td></tr>
+        <tr><td class="d">drwx------</td><td><span class="redact">████████████</span></td><td class="r">private</td><td class="d">owner only</td></tr>
+        <tr><td class="d">drwx------</td><td><span class="redact">███████</span></td><td class="r">private</td><td class="d">owner only</td></tr>
+        <tr><td class="d">drwxr-xr-x</td><td class="d">(ยังไม่มี)</td><td class="a">public</td><td class="d">เร็วๆ นี้</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="win">
+  <div class="bar"><span>roadmap</span><span>git log --oneline</span></div>
+  <div class="body log">
+    <div><b>now</b><span>ทุกระบบเป็น private ใช้งานได้เฉพาะ Seven เท่านั้น</span></div>
+    <div><b>next</b><span>คัดระบบที่พร้อมแล้วเปิดเป็นสาธารณะทีละตัว</span></div>
+    <div><b>later</b><span>เพิ่มระบบใหม่เข้ามารวมไว้ที่ sevenzs.life ที่เดียว</span></div>
+  </div>
+</div>
+
+<div class="win">
+  <div class="bar"><span>terminal</span><span>พิมพ์ help</span></div>
+  <div class="body" onclick="cmd.focus()">
+    <div id="out"></div>
+    <div class="in"><label for="cmd">guest@sevenzs:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="คำสั่ง"></div>
+  </div>
+</div>
+
+<footer><span>© 2026 Seven Panarate</span><span>status: private</span></footer>
 </main>
 
+<script>
+var out=document.getElementById("out"),cmd=document.getElementById("cmd"),hist=[],hi=0;
+var C={
+ help:"คำสั่งที่ใช้ได้: help, whoami, ls, status, login, theme, clear",
+ whoami:"guest (ผู้เยี่ยมชม) เจ้าของเว็บคือ Seven Panarate",
+ ls:"มี 3 ระบบ (private) และ 0 ระบบ (public) ดูรายละเอียดไม่ได้ในตอนนี้",
+ status:"sevenzs.life: online | access: private | public: planned",
+ login:"ERROR: ยังไม่เปิดให้เข้าสู่ระบบ ใช้ได้เฉพาะเจ้าของ"
+};
+function add(t,cls){var p=document.createElement("p");p.textContent=t;if(cls)p.className=cls;out.appendChild(p)}
+function setTheme(v){try{document.documentElement.setAttribute("data-theme",v)}catch(e){}}
+cmd.addEventListener("keydown",function(e){
+ if(e.key==="ArrowUp"&&hist.length){hi=Math.max(0,hi-1);cmd.value=hist[hi];e.preventDefault();return}
+ if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||"";e.preventDefault();return}
+ if(e.key!=="Enter")return;
+ var v=cmd.value.trim(),a=v.split(/\s+/),k=a[0].toLowerCase();cmd.value="";
+ if(!v)return;hist.push(v);hi=hist.length;
+ add("guest@sevenzs:~$ "+v,"d");
+ if(k==="clear"){out.innerHTML=""}
+ else if(k==="theme"){var m=(a[1]||"").toLowerCase();if(m==="light"||m==="dark"){setTheme(m);add("เปลี่ยนธีมเป็น "+m,"c")}else add("วิธีใช้: theme light หรือ theme dark","a")}
+ else if(C[k]){add(C[k],k==="login"?"r":"c")}
+ else add("command not found: "+k+" (พิมพ์ help ดูคำสั่ง)","r");
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+});
+</script>
 </body>
 </html>
